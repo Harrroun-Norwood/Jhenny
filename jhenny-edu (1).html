@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jhenny's EduSpace – Tools for Education Students</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #fff0f5;
+    --card: #ffffff;
+    --primary: #c2185b;
+    --primary-dark: #880e4f;
+    --primary-light: #f48fb1;
+    --accent: #ff80ab;
+    --accent2: #f06292;
+    --text: #1a0a10;
+    --muted: #9e7a8a;
+    --border: #f8bbd0;
+    --tag-bg: #fce4ec;
+    --tag-text: #c2185b;
+    --shadow: 0 4px 24px rgba(194,24,91,0.10);
+    --radius: 18px;
+    --hero-grad: linear-gradient(135deg, #c2185b 0%, #e91e8c 60%, #f48fb1 100%);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(194,24,91,0.3);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+  .logo span.leaf { font-size: 1.5rem; }
+  .logo em { color: var(--accent); font-style: normal; }
+
+  /* ── HAMBURGER ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: #fff; border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  nav { display: flex; gap: 6px; align-items: center; }
+  nav button {
+    background: rgba(255,255,255,0.13);
+    border: none;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  nav button:hover, nav button.active { background: var(--accent); color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--hero-grad);
+    color: #fff;
+    padding: 4rem 2rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-hearts {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .hero-hearts span {
+    position: absolute; opacity: 0.12; font-size: 1.5rem;
+    animation: floatHeart 6s ease-in-out infinite;
+  }
+  .hero-hearts span:nth-child(1){left:5%;top:20%;animation-delay:0s;}
+  .hero-hearts span:nth-child(2){left:15%;top:70%;animation-delay:1s;}
+  .hero-hearts span:nth-child(3){left:80%;top:15%;animation-delay:2s;}
+  .hero-hearts span:nth-child(4){left:90%;top:75%;animation-delay:0.5s;}
+  .hero-hearts span:nth-child(5){left:50%;top:10%;animation-delay:3s;}
+  @keyframes floatHeart {
+    0%,100%{transform:translateY(0) rotate(-5deg);}
+    50%{transform:translateY(-14px) rotate(5deg);}
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.9rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .hero h1 em { font-style: italic; color: #ffe4ef; }
+  .hero p { font-size: 1.05rem; opacity: 0.9; max-width: 560px; margin: 0 auto 2rem; line-height: 1.7; position: relative; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-primary {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 50px;
+    border: 2px solid rgba(255,255,255,0.6);
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.18); }
+
+  /* ── SECTION WRAPPER ── */
+  .section { display: none; padding: 2.5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeUp 0.35s ease both; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.9rem;
+    margin-bottom: 0.4rem;
+    color: var(--primary);
+  }
+  .section-sub { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+
+  /* ── TOOL CARDS GRID ── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.4rem;
+  }
+  .tool-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s, box-shadow 0.18s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+  .tool-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(194,24,91,0.18); }
+  .tool-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  .tool-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .tool-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .btn-use {
+    margin-top: 1rem;
+    width: 100%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-use:hover { background: var(--primary-dark); }
+
+  /* ── NOTES TOOL ── */
+  .notes-layout { display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; min-height: 500px; }
+  .notes-sidebar {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 1.2rem;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .notes-sidebar h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+  .note-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text);
+    border: 1.5px solid transparent;
+    transition: all 0.15s;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .note-item:hover { background: var(--tag-bg); border-color: var(--primary); }
+  .note-item.active { background: var(--primary); color: #fff; }
+  .add-note-btn {
+    margin-top: auto;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: background 0.15s;
+  }
+  .add-note-btn:hover { background: var(--accent2); }
+  .notes-editor {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .notes-editor input[type=text] {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    width: 100%;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
+  .toolbar button {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    transition: background 0.15s;
+  }
+  .toolbar button:hover { background: var(--tag-bg); border-color: var(--primary); }
+  .notes-editor textarea {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text);
+    resize: none;
+    min-height: 300px;
+  }
+  .save-note-btn {
+    align-self: flex-end;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 28px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .save-note-btn:hover { background: var(--primary-dark); }
+
+  /* ── LESSON PLAN ── */
+  .lp-form {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 2rem;
+    max-width: 780px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1/-1; }
+  .form-group label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary); }
+  .form-group input, .form-group select, .form-group textarea {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.9rem;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); background: #fff; }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .lp-actions { display: flex; gap: 12px; margin-top: 1.2rem; flex-wrap: wrap; }
+  .btn-generate {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-generate:hover { background: var(--primary-dark); }
+  .btn-ai {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-ai:hover { opacity: 0.88; }
+
+  /* ── LESSON PLAN PREVIEW ── */
+  .lp-preview {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 2rem;
+    margin-top: 1.5rem;
+    max-width: 780px;
+    display: none;
+  }
+  .lp-preview.show { display: block; }
+  .lp-preview h2 { font-family: 'DM Serif Display', serif; color: var(--primary); margin-bottom: 1rem; }
+  .lp-section { margin-bottom: 1.2rem; }
+  .lp-section h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent2); margin-bottom: 6px; font-weight: 700; }
+  .lp-section p, .lp-section ul { font-size: 0.92rem; line-height: 1.7; color: var(--text); }
+  .lp-section ul { padding-left: 1.2rem; }
+
+  /* ── REVIEWER SECTION ── */
+  .reviewer-preview {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 2rem;
+    margin-top: 1.5rem;
+    max-width: 780px;
+    display: none;
+  }
+  .reviewer-preview.show { display: block; }
+  .reviewer-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .reviewer-header h2 { font-family: 'DM Serif Display', serif; color: var(--primary); font-size: 1.6rem; }
+  .reviewer-meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .reviewer-signature-block {
+    text-align: right;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .reviewer-signature-block strong { display: block; color: var(--primary); font-size: 1rem; margin-top: 4px; }
+  .reviewer-signature-block span.sig-line {
+    display: block;
+    width: 180px;
+    border-top: 1.5px solid #ccc;
+    margin: 6px 0 2px auto;
+  }
+  .reviewer-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+  .reviewer-field { display: flex; flex-direction: column; gap: 4px; }
+  .reviewer-field label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+  .reviewer-field span { font-size: 0.9rem; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+
+  /* ── PRINT/PDF BUTTONS ── */
+  .action-bar {
+    display: flex; gap: 10px; margin-top: 1.2rem; flex-wrap: wrap;
+  }
+  .print-btn {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .print-btn:hover { background: var(--tag-bg); border-color: var(--primary); }
+  .pdf-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .pdf-btn:hover { background: var(--primary-dark); }
+
+  /* ── AI SEARCH ── */
+  .search-bar-wrap {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .search-bar-wrap p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+  .search-input-row { display: flex; gap: 10px; }
+  .search-input-row input {
+    flex: 1;
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem;
+    padding: 13px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-input-row input:focus { border-color: var(--primary); background: #fff; }
+  .search-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 28px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .search-btn:hover { background: var(--primary-dark); }
+  .quick-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+  .quick-tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border: none;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    transition: background 0.15s;
+  }
+  .quick-tag:hover { background: var(--primary); color: #fff; }
+  .search-results { margin-top: 1rem; }
+  .result-card {
+    background: var(--card);
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.15s;
+  }
+  .result-card:hover { box-shadow: var(--shadow); }
+  .result-card h4 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .result-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+  .result-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--accent2);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .result-link:hover { text-decoration: underline; }
+  .ai-response-box {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    border-radius: 14px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.2rem;
+    border: 1.5px solid #f48fb1;
+  }
+  .ai-response-box h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); margin-bottom: 0.5rem; font-weight: 700; }
+  .ai-response-box p { font-size: 0.92rem; color: var(--text); line-height: 1.75; }
+  .loading-dots span {
+    display: inline-block; width: 8px; height: 8px; margin: 0 3px;
+    border-radius: 50%; background: var(--primary);
+    animation: bounce 1.2s infinite;
+  }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-8px)} }
+
+  /* ── FLASHCARDS ── */
+  .fc-controls { display: flex; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .fc-input-row { display: flex; gap: 10px; flex: 1; min-width: 260px; flex-wrap: wrap; }
+  .fc-input-row input {
+    flex: 1; font-family: 'Sora', sans-serif; font-size: 0.9rem;
+    padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+    background: var(--bg); color: var(--text); outline: none;
+    transition: border-color 0.15s; min-width: 140px;
+  }
+  .fc-input-row input:focus { border-color: var(--primary); background: #fff; }
+  .add-fc-btn {
+    background: var(--primary); color: #fff; border: none; border-radius: 10px;
+    padding: 10px 20px; font-family: 'Sora', sans-serif; font-weight: 700;
+    font-size: 0.875rem; cursor: pointer; transition: background 0.2s; white-space: nowrap;
+  }
+  .add-fc-btn:hover { background: var(--primary-dark); }
+  .fc-deck {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .fc-card { height: 160px; perspective: 600px; cursor: pointer; }
+  .fc-inner {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+    border-radius: 16px;
+  }
+  .fc-card.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-front, .fc-back {
+    position: absolute; inset: 0;
+    border-radius: 16px;
+    backface-visibility: hidden;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem; text-align: center;
+    border: 2px solid var(--border);
+    flex-direction: column;
+  }
+  .fc-front { background: var(--card); }
+  .fc-back { background: var(--primary); color: #fff; transform: rotateY(180deg); }
+  .fc-front p { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+  .fc-back p { font-size: 0.9rem; }
+  .fc-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.5; margin-bottom: 4px; }
+
+  /* ── REVIEWER SECTION STYLES ── */
+  #reviewer { }
+  .reviewer-form {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 2rem;
+    max-width: 780px;
+  }
+  .reviewer-form h3 { font-family:'DM Serif Display',serif; color:var(--primary); margin-bottom:1.2rem; font-size:1.3rem; }
+  .reviewer-topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.8rem;
+    margin: 1rem 0 1.5rem;
+  }
+  .topic-chip {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .topic-chip:hover { border-color: var(--primary); background: var(--tag-bg); }
+  .topic-chip.selected { border-color: var(--primary); background: var(--primary); color: #fff; }
+  .topic-chip input[type=checkbox] { display: none; }
+  .reviewer-output {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 2rem;
+    margin-top: 1.5rem;
+    max-width: 780px;
+    display: none;
+  }
+  .reviewer-output.show { display: block; }
+  .reviewer-output h2 { font-family:'DM Serif Display',serif; color:var(--primary); margin-bottom:1rem; }
+  .review-item {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .review-item-q {
+    padding: 1rem 1.2rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    background: var(--bg);
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem;
+  }
+  .review-item-q:hover { background: var(--tag-bg); }
+  .review-toggle { font-size: 1.1rem; color: var(--primary); flex-shrink: 0; }
+  .review-item-a {
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--text);
+    border-top: 1.5px solid var(--border);
+    background: #fff;
+    display: none;
+  }
+  .review-item-a.open { display: block; }
+  .review-section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--primary);
+    margin: 1.5rem 0 0.8rem;
+    padding-left: 0.5rem;
+    border-left: 3px solid var(--accent);
+  }
+
+  /* ── PRINT STYLES ── */
+  @media print {
+    body { background: #fff !important; }
+    header, nav, .hero, #home, #notes, #lesson, #search, #flashcards, #reviewer,
+    .no-print, .lp-form, .reviewer-form, .action-bar,
+    .quick-tags, .search-bar-wrap, .fc-controls { display: none !important; }
+    .print-only { display: block !important; }
+    .lp-preview, .reviewer-preview, .reviewer-output { display: block !important; max-width: 100% !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+    .lp-preview h2, .reviewer-preview h2 { color: #c2185b !important; }
+    .lp-section h4 { color: #e91e8c !important; }
+    .review-item-a { display: block !important; }
+    .review-item-q { background: #fce4ec !important; }
+    @page { margin: 2cm; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 768px) {
+    header { padding: 0 1rem; }
+    nav { display: none; flex-direction: column; position: fixed;
+      top: 64px; left: 0; right: 0; background: var(--primary);
+      padding: 1rem; gap: 8px; z-index: 99; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    nav.open { display: flex; }
+    nav button { border-radius: 10px; text-align: left; padding: 12px 16px; font-size: 0.9rem; }
+    .hamburger { display: flex; }
+    .notes-layout { grid-template-columns: 1fr; }
+    .notes-sidebar { flex-direction: row; flex-wrap: wrap; max-height: 200px; overflow-y: auto; }
+    .form-row { grid-template-columns: 1fr; }
+    .reviewer-fields { grid-template-columns: 1fr; }
+    .search-input-row { flex-direction: column; }
+    .search-btn { width: 100%; }
+    .hero { padding: 3rem 1.2rem 2.5rem; }
+    .section { padding: 2rem 1rem; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .lp-actions { flex-direction: column; }
+    .btn-generate, .btn-ai { width: 100%; justify-content: center; }
+    .reviewer-header { flex-direction: column; }
+    .reviewer-signature-block { text-align: left; }
+    .reviewer-signature-block span.sig-line { margin-left: 0; }
+  }
+  @media(max-width: 480px) {
+    .logo { font-size: 1.1rem; }
+    .logo .leaf { font-size: 1.2rem; }
+    .fc-deck { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--primary); color: #fff;
+    padding: 12px 24px; border-radius: 50px;
+    font-size: 0.875rem; font-weight: 600;
+    box-shadow: 0 8px 24px rgba(194,24,91,0.3);
+    transform: translateY(60px); opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 999;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── PINK ACCENTS ── */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 4px; }
+  ::selection { background: var(--primary-light); color: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="leaf">🌸</span>
+    Jhenny's <em>&nbsp;EduSpace</em>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="main-nav">
+    <button class="active" onclick="showSection('home',this)">🏠 Home</button>
+    <button onclick="showSection('notes',this)">📝 Notes</button>
+    <button onclick="showSection('lesson',this)">📋 Lesson Plan</button>
+    <button onclick="showSection('reviewer',this)">📖 Reviewer</button>
+    <button onclick="showSection('search',this)">🔍 Search</button>
+    <button onclick="showSection('flashcards',this)">🃏 Flashcards</button>
+  </nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <div class="hero">
+    <div class="hero-hearts">
+      <span>🌸</span><span>💕</span><span>🌸</span><span>💖</span><span>✨</span>
+    </div>
+    <h1>Your <em>all-in-one</em> space<br/>for education students 🎓</h1>
+    <p>Made with love by Jhenny — take notes, build lesson plans, review key concepts, search resources, and study smarter all in one place.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showSection('notes', document.querySelectorAll('nav button')[1])">Start Taking Notes</button>
+      <button class="btn-outline" onclick="showSection('lesson', document.querySelectorAll('nav button')[2])">Build a Lesson Plan</button>
+    </div>
+  </div>
+
+  <div style="max-width:1100px;margin:2.5rem auto;padding:0 1rem;">
+    <p class="section-sub" style="text-align:center;font-size:1rem;">Everything you need as a future teacher 👇</p>
+    <div class="tools-grid">
+      <div class="tool-card" onclick="showSection('notes', document.querySelectorAll('nav button')[1])">
+        <div class="tool-icon">📝</div>
+        <h3>Smart Notes</h3>
+        <p>Write, organize, and save your lecture notes, study summaries, and reading responses in one clean space.</p>
+        <span class="tag">Study Tool</span>
+        <button class="btn-use">Open Notes →</button>
+      </div>
+      <div class="tool-card" onclick="showSection('lesson', document.querySelectorAll('nav button')[2])">
+        <div class="tool-icon">📋</div>
+        <h3>Lesson Plan Builder</h3>
+        <p>Fill in your details and get a structured, ready-to-use lesson plan for any subject and grade level.</p>
+        <span class="tag">Teaching</span>
+        <button class="btn-use">Build Plan →</button>
+      </div>
+      <div class="tool-card" onclick="showSection('reviewer', document.querySelectorAll('nav button')[3])">
+        <div class="tool-icon">📖</div>
+        <h3>Reviewer & Q&A</h3>
+        <p>Generate topic-based reviewers with Q&A format — perfect for board exam prep and self-study sessions.</p>
+        <span class="tag">Review</span>
+        <button class="btn-use">Start Reviewing →</button>
+      </div>
+      <div class="tool-card" onclick="showSection('search', document.querySelectorAll('nav button')[4])">
+        <div class="tool-icon">🔍</div>
+        <h3>AI Resource Search</h3>
+        <p>Search for teaching strategies, classroom activities, curriculum ideas, and more with AI-powered answers.</p>
+        <span class="tag">Research</span>
+        <button class="btn-use">Search Now →</button>
+      </div>
+      <div class="tool-card" onclick="showSection('flashcards', document.querySelectorAll('nav button')[5])">
+        <div class="tool-icon">🃏</div>
+        <h3>Flashcard Maker</h3>
+        <p>Create flip-card flashcards for key education terms, theories, and concepts to ace your exams.</p>
+        <span class="tag">Memorize</span>
+        <button class="btn-use">Make Cards →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div id="notes" class="section">
+  <h2 class="section-title">📝 My Notes</h2>
+  <p class="section-sub">Write and save your class notes, summaries, or personal reflections.</p>
+  <div class="notes-layout">
+    <div class="notes-sidebar">
+      <h4>Saved Notes</h4>
+      <div id="notes-list"></div>
+      <button class="add-note-btn" onclick="newNote()">+ New Note</button>
+    </div>
+    <div class="notes-editor">
+      <input type="text" id="note-title" placeholder="Note title…" />
+      <div class="toolbar">
+        <button onclick="insertText('**Bold**')">Bold</button>
+        <button onclick="insertText('*Italic*')">Italic</button>
+        <button onclick="insertText('\n- Item\n- Item\n')">List</button>
+        <button onclick="insertText('\n## Heading\n')">Heading</button>
+        <button onclick="insertText('\n> Quote\n')">Quote</button>
+        <button onclick="insertText('\n---\n')">Divider</button>
+      </div>
+      <textarea id="note-body" placeholder="Start typing your notes here… you can use markdown formatting!"></textarea>
+      <button class="save-note-btn" onclick="saveNote()">💾 Save Note</button>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON PLAN -->
+<div id="lesson" class="section">
+  <h2 class="section-title">📋 Lesson Plan Builder</h2>
+  <p class="section-sub">Fill in the details below to generate a complete lesson plan — then save it as PDF or print it!</p>
+  <div class="lp-form no-print">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" id="lp-subject" placeholder="e.g. Science, Filipino, Math"/>
+      </div>
+      <div class="form-group">
+        <label>Grade Level</label>
+        <select id="lp-grade">
+          <option value="">Select grade…</option>
+          <option>Kinder</option>
+          <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+          <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+          <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option>
+          <option>Grade 11</option><option>Grade 12</option>
+          <option>College</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Topic / Title</label>
+        <input type="text" id="lp-topic" placeholder="e.g. The Water Cycle"/>
+      </div>
+      <div class="form-group">
+        <label>Duration</label>
+        <select id="lp-duration">
+          <option>30 minutes</option>
+          <option>45 minutes</option>
+          <option selected>60 minutes</option>
+          <option>90 minutes</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Learning Objectives</label>
+        <textarea id="lp-obj" placeholder="What should students know or be able to do after this lesson?"></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Materials / Resources Needed</label>
+        <input type="text" id="lp-mats" placeholder="e.g. Whiteboard, projector, worksheets, colored pencils"/>
+      </div>
+      <!-- Reviewer fields on the lesson plan -->
+      <div class="form-group">
+        <label>Checked by (Reviewer)</label>
+        <input type="text" id="lp-reviewer" placeholder="e.g. Prof. Santos"/>
+      </div>
+      <div class="form-group">
+        <label>Date Prepared</label>
+        <input type="date" id="lp-date"/>
+      </div>
+      <div class="form-group">
+        <label>School / Institution</label>
+        <input type="text" id="lp-school" placeholder="e.g. PUP, DLSU, BSED School"/>
+      </div>
+      <div class="form-group">
+        <label>Teacher's Name</label>
+        <input type="text" id="lp-teacher" placeholder="e.g. Jhenny"/>
+      </div>
+    </div>
+    <div class="lp-actions">
+      <button class="btn-generate" onclick="buildLessonPlan()">📋 Generate Plan</button>
+      <button class="btn-ai" onclick="generateAILessonPlan()">✨ Generate with AI</button>
+    </div>
+  </div>
+
+  <div class="lp-preview" id="lp-preview">
+    <!-- Printed header -->
+    <div class="reviewer-header">
+      <div>
+        <h2 id="lp-preview-title" style="font-family:'DM Serif Display',serif;color:var(--primary);font-size:1.5rem;"></h2>
+        <div class="reviewer-meta" id="lp-meta-line"></div>
+      </div>
+      <div class="reviewer-signature-block" id="lp-sig-block"></div>
+    </div>
+    <div id="lp-preview-body"></div>
+    <div class="action-bar no-print">
+      <button class="print-btn" onclick="printPlan()">🖨️ Print Plan</button>
+      <button class="pdf-btn" onclick="savePDF()">📄 Save as PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWER -->
+<div id="reviewer" class="section">
+  <h2 class="section-title">📖 Topic Reviewer</h2>
+  <p class="section-sub">Choose a topic and generate an AI-powered Q&amp;A reviewer — then print or save it as PDF!</p>
+
+  <div class="reviewer-form no-print">
+    <h3>🎯 Generate a Reviewer</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Subject Area</label>
+        <select id="rv-subject">
+          <option value="Education (General)">Education (General)</option>
+          <option value="Child Development &amp; Psychology">Child Development &amp; Psychology</option>
+          <option value="Curriculum Development">Curriculum Development</option>
+          <option value="Teaching Strategies">Teaching Strategies &amp; Pedagogy</option>
+          <option value="Assessment &amp; Evaluation">Assessment &amp; Evaluation</option>
+          <option value="Classroom Management">Classroom Management</option>
+          <option value="Special Education">Special Education</option>
+          <option value="Research Methods in Education">Research Methods in Education</option>
+          <option value="Philippine Education System">Philippine Education System</option>
+          <option value="Professional Education (LET Reviewer)">LET Reviewer (Prof. Education)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>No. of Questions</label>
+        <select id="rv-count">
+          <option value="5">5 Questions</option>
+          <option value="10" selected>10 Questions</option>
+          <option value="15">15 Questions</option>
+          <option value="20">20 Questions</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Specific Topic (optional)</label>
+        <input type="text" id="rv-topic" placeholder="e.g. Bloom's Taxonomy, Vygotsky, PPST"/>
+      </div>
+      <div class="form-group">
+        <label>Reviewer Title</label>
+        <input type="text" id="rv-title" placeholder="e.g. Midterm Reviewer – Prof. Ed"/>
+      </div>
+      <div class="form-group">
+        <label>Prepared by</label>
+        <input type="text" id="rv-name" placeholder="e.g. Jhenny"/>
+      </div>
+      <div class="form-group">
+        <label>Checked / Reviewed by</label>
+        <input type="text" id="rv-reviewer" placeholder="e.g. Prof. Maria Santos"/>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="rv-date"/>
+      </div>
+      <div class="form-group">
+        <label>School / Course</label>
+        <input type="text" id="rv-school" placeholder="e.g. BSED 3 – PUP"/>
+      </div>
+    </div>
+    <div class="lp-actions">
+      <button class="btn-ai" onclick="generateReviewer()">✨ Generate AI Reviewer</button>
+    </div>
+  </div>
+
+  <div class="reviewer-output" id="rv-output">
+    <div class="reviewer-header" id="rv-print-header">
+      <div>
+        <h2 id="rv-output-title" style="font-family:'DM Serif Display',serif;color:var(--primary);"></h2>
+        <div class="reviewer-meta" id="rv-meta"></div>
+      </div>
+      <div class="reviewer-signature-block" id="rv-sig"></div>
+    </div>
+    <div id="rv-output-body"></div>
+    <div class="action-bar no-print">
+      <button class="print-btn" onclick="printReviewer()">🖨️ Print Reviewer</button>
+      <button class="pdf-btn" onclick="saveReviewerPDF()">📄 Save as PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div id="search" class="section">
+  <h2 class="section-title">🔍 Teaching Resource Search</h2>
+  <p class="section-sub">Ask anything related to education, teaching strategies, or student activities — powered by AI.</p>
+  <div class="search-bar-wrap">
+    <p>Ask a question or search for a resource:</p>
+    <div class="search-input-row">
+      <input type="text" id="search-input" placeholder="e.g. What is differentiated instruction?" onkeydown="if(event.key==='Enter')doSearch()"/>
+      <button class="search-btn" onclick="doSearch()">Search ✦</button>
+    </div>
+    <div class="quick-tags">
+      <button class="quick-tag" onclick="quickSearch('Bloom\'s Taxonomy activities')">Bloom's Taxonomy</button>
+      <button class="quick-tag" onclick="quickSearch('classroom management tips')">Classroom Management</button>
+      <button class="quick-tag" onclick="quickSearch('cooperative learning strategies')">Cooperative Learning</button>
+      <button class="quick-tag" onclick="quickSearch('assessment techniques for students')">Assessment Techniques</button>
+      <button class="quick-tag" onclick="quickSearch('lesson plan for reading comprehension')">Reading Comprehension</button>
+      <button class="quick-tag" onclick="quickSearch('motivating students techniques')">Student Motivation</button>
+      <button class="quick-tag" onclick="quickSearch('K-12 curriculum Philippines')">K-12 Philippines</button>
+    </div>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+<!-- FLASHCARDS -->
+<div id="flashcards" class="section">
+  <h2 class="section-title">🃏 Flashcard Maker</h2>
+  <p class="section-sub">Add a term and definition — click a card to flip it and reveal the answer!</p>
+  <div class="fc-controls">
+    <div class="fc-input-row">
+      <input type="text" id="fc-term" placeholder="Term / Question" />
+      <input type="text" id="fc-def" placeholder="Definition / Answer" />
+    </div>
+    <button class="add-fc-btn" onclick="addFlashcard()">+ Add Card</button>
+  </div>
+  <div class="fc-deck" id="fc-deck"></div>
+</div>
+
+<div id="toast">✅ Saved!</div>
+
+<script>
+// ── NAV ──
+function toggleMenu() {
+  const nav = document.getElementById('main-nav');
+  const btn = document.getElementById('hamburger');
+  nav.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  // close mobile menu
+  document.getElementById('main-nav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── NOTES ──
+let notes = JSON.parse(localStorage.getItem('jhenny_notes') || '[]');
+let currentNote = null;
+
+function renderNotesList() {
+  const list = document.getElementById('notes-list');
+  list.innerHTML = '';
+  if (!notes.length) { list.innerHTML = '<div style="font-size:0.8rem;color:var(--muted);padding:8px 12px;">No notes yet!</div>'; return; }
+  notes.forEach((n, i) => {
+    const el = document.createElement('div');
+    el.className = 'note-item' + (currentNote === i ? ' active' : '');
+    el.textContent = n.title || 'Untitled';
+    el.onclick = () => loadNote(i);
+    list.appendChild(el);
+  });
+}
+
+function loadNote(i) {
+  currentNote = i;
+  document.getElementById('note-title').value = notes[i].title;
+  document.getElementById('note-body').value = notes[i].body;
+  renderNotesList();
+}
+
+function newNote() {
+  currentNote = null;
+  document.getElementById('note-title').value = '';
+  document.getElementById('note-body').value = '';
+  document.getElementById('note-title').focus();
+  renderNotesList();
+}
+
+function saveNote() {
+  const title = document.getElementById('note-title').value.trim() || 'Untitled';
+  const body = document.getElementById('note-body').value;
+  const note = { title, body, date: new Date().toLocaleDateString() };
+  if (currentNote !== null) {
+    notes[currentNote] = note;
+  } else {
+    notes.unshift(note);
+    currentNote = 0;
+  }
+  localStorage.setItem('jhenny_notes', JSON.stringify(notes));
+  renderNotesList();
+  showToast('✅ Note saved!');
+}
+
+function insertText(text) {
+  const ta = document.getElementById('note-body');
+  const start = ta.selectionStart, end = ta.selectionEnd;
+  ta.value = ta.value.slice(0, start) + text + ta.value.slice(end);
+  ta.focus();
+}
+
+renderNotesList();
+
+// ── LESSON PLAN ──
+// Set today's date as default
+document.getElementById('lp-date').value = new Date().toISOString().split('T')[0];
+document.getElementById('rv-date').value = new Date().toISOString().split('T')[0];
+
+function buildLessonPlan() {
+  const subj = document.getElementById('lp-subject').value || 'General';
+  const grade = document.getElementById('lp-grade').value || 'N/A';
+  const topic = document.getElementById('lp-topic').value || 'Lesson Topic';
+  const dur = document.getElementById('lp-duration').value;
+  const obj = document.getElementById('lp-obj').value || 'Students will understand the key concepts of this lesson.';
+  const mats = document.getElementById('lp-mats').value || 'Whiteboard, markers, handouts';
+  const reviewer = document.getElementById('lp-reviewer').value;
+  const date = document.getElementById('lp-date').value ? new Date(document.getElementById('lp-date').value).toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'}) : new Date().toLocaleDateString();
+  const school = document.getElementById('lp-school').value;
+  const teacher = document.getElementById('lp-teacher').value || 'Jhenny';
+
+  const preview = document.getElementById('lp-preview');
+  document.getElementById('lp-preview-title').textContent = `📋 ${topic} — ${subj} (${grade})`;
+
+  document.getElementById('lp-meta-line').innerHTML = `
+    <span>${school ? school + ' &nbsp;|&nbsp; ' : ''}Prepared by: <strong>${teacher}</strong> &nbsp;|&nbsp; Date: <strong>${date}</strong></span>
+  `;
+
+  document.getElementById('lp-sig-block').innerHTML = reviewer ? `
+    <span style="font-size:0.75rem;color:var(--muted)">Checked / Reviewed by:</span>
+    <span class="sig-line"></span>
+    <strong>${reviewer}</strong>
+    <span style="font-size:0.78rem;color:var(--muted)">Cooperating Teacher / Critic Teacher</span>
+  ` : '';
+
+  document.getElementById('lp-preview-body').innerHTML = `
+    <div class="lp-section"><h4>📌 Basic Information</h4>
+      <p><strong>Subject:</strong> ${subj} &nbsp;|&nbsp; <strong>Grade:</strong> ${grade} &nbsp;|&nbsp; <strong>Duration:</strong> ${dur}</p>
+    </div>
+    <div class="lp-section"><h4>🎯 Learning Objectives</h4><p>${obj}</p></div>
+    <div class="lp-section"><h4>🛠️ Materials</h4><p>${mats}</p></div>
+    <div class="lp-section"><h4>📖 Introduction / Motivation (5–10 mins)</h4>
+      <ul>
+        <li>Begin with a warm-up question or engaging activity related to ${topic}.</li>
+        <li>Connect the topic to students' real-life experiences.</li>
+        <li>Present the objectives to students clearly.</li>
+      </ul>
+    </div>
+    <div class="lp-section"><h4>🧠 Lesson Proper / Development (${Math.max(10,parseInt(dur)-20)} mins)</h4>
+      <ul>
+        <li>Introduce key concepts and vocabulary related to <em>${topic}</em>.</li>
+        <li>Use visual aids, demonstrations, or group discussion to deliver the content.</li>
+        <li>Check for understanding through questioning (use Bloom's Taxonomy levels).</li>
+        <li>Provide examples and non-examples to deepen understanding.</li>
+      </ul>
+    </div>
+    <div class="lp-section"><h4>🤝 Guided Practice (10 mins)</h4>
+      <ul>
+        <li>Have students complete a short activity, worksheet, or group task.</li>
+        <li>Circulate and provide feedback as students work.</li>
+      </ul>
+    </div>
+    <div class="lp-section"><h4>🌟 Closure / Wrap-Up (5 mins)</h4>
+      <ul>
+        <li>Summarize the key takeaways from today's lesson.</li>
+        <li>Use an exit ticket: ask students to write 1 thing they learned and 1 question they have.</li>
+      </ul>
+    </div>
+    <div class="lp-section"><h4>📝 Assessment</h4>
+      <ul>
+        <li>Observation during guided practice</li>
+        <li>Exit ticket responses</li>
+        <li>Assigned homework / follow-up task (optional)</li>
+      </ul>
+    </div>
+  `;
+  preview.classList.add('show');
+  preview.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast('✅ Lesson plan ready!');
+}
+
+async function generateAILessonPlan() {
+  const subj = document.getElementById('lp-subject').value;
+  const grade = document.getElementById('lp-grade').value;
+  const topic = document.getElementById('lp-topic').value;
+  const dur = document.getElementById('lp-duration').value;
+  const obj = document.getElementById('lp-obj').value;
+  const reviewer = document.getElementById('lp-reviewer').value;
+  const date = document.getElementById('lp-date').value ? new Date(document.getElementById('lp-date').value).toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'}) : new Date().toLocaleDateString();
+  const school = document.getElementById('lp-school').value;
+  const teacher = document.getElementById('lp-teacher').value || 'Jhenny';
+
+  if (!topic) { showToast('⚠️ Please enter a topic first!'); return; }
+
+  const preview = document.getElementById('lp-preview');
+  document.getElementById('lp-preview-title').textContent = `✨ Generating AI Lesson Plan…`;
+  document.getElementById('lp-preview-body').innerHTML = `<div style="text-align:center;padding:2rem"><div class="loading-dots"><span></span><span></span><span></span></div></div>`;
+  document.getElementById('lp-meta-line').innerHTML = `<span>${school ? school + ' &nbsp;|&nbsp; ' : ''}Prepared by: <strong>${teacher}</strong> &nbsp;|&nbsp; Date: <strong>${date}</strong></span>`;
+  document.getElementById('lp-sig-block').innerHTML = reviewer ? `<span style="font-size:0.75rem;color:var(--muted)">Checked / Reviewed by:</span><span class="sig-line"></span><strong>${reviewer}</strong><span style="font-size:0.78rem;color:var(--muted)">Cooperating Teacher / Critic Teacher</span>` : '';
+
+  preview.classList.add('show');
+  preview.scrollIntoView({ behavior:'smooth', block:'start' });
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: `Create a detailed, structured lesson plan for a ${grade || 'high school'} ${subj || 'general'} class on the topic: "${topic}". Duration: ${dur}. Objectives: ${obj || 'Not specified'}. Format as clean HTML using <div class="lp-section"><h4>Section Title</h4><ul><li>...</li></ul></div> blocks. Do not include html/head/body tags, just the section divs.`
+        }]
+      })
+    });
+    const data = await res.json();
+    const html = data.content[0].text;
+    document.getElementById('lp-preview-title').textContent = `✨ AI Lesson Plan — ${topic}`;
+    document.getElementById('lp-preview-body').innerHTML = html;
+    showToast('✨ AI lesson plan ready!');
+  } catch(e) {
+    document.getElementById('lp-preview-body').innerHTML = `<p style="color:var(--accent2)">Couldn't connect to AI. Please try the regular Generate Plan button.</p>`;
+  }
+}
+
+function printPlan() {
+  window.print();
+}
+
+function savePDF() {
+  showToast('💡 Choose "Save as PDF" in the print dialog!');
+  setTimeout(() => window.print(), 600);
+}
+
+// ── REVIEWER GENERATOR ──
+async function generateReviewer() {
+  const subject = document.getElementById('rv-subject').value;
+  const count = document.getElementById('rv-count').value;
+  const topic = document.getElementById('rv-topic').value;
+  const title = document.getElementById('rv-title').value || `${subject} Reviewer`;
+  const name = document.getElementById('rv-name').value || 'Jhenny';
+  const reviewer = document.getElementById('rv-reviewer').value;
+  const date = document.getElementById('rv-date').value ? new Date(document.getElementById('rv-date').value).toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'}) : new Date().toLocaleDateString();
+  const school = document.getElementById('rv-school').value;
+
+  const output = document.getElementById('rv-output');
+  document.getElementById('rv-output-title').textContent = `📖 ${title}`;
+  document.getElementById('rv-meta').innerHTML = `${school ? school + ' &nbsp;|&nbsp; ' : ''}Prepared by: <strong>${name}</strong> &nbsp;|&nbsp; Date: <strong>${date}</strong>`;
+  document.getElementById('rv-sig').innerHTML = reviewer ? `
+    <span style="font-size:0.75rem;color:var(--muted)">Checked / Reviewed by:</span>
+    <span class="sig-line"></span>
+    <strong>${reviewer}</strong>
+    <span style="font-size:0.78rem;color:var(--muted)">Instructor / Subject Teacher</span>
+  ` : '';
+  document.getElementById('rv-output-body').innerHTML = `<div style="text-align:center;padding:2rem"><div class="loading-dots"><span></span><span></span><span></span></div><p style="margin-top:1rem;color:var(--muted);font-size:0.9rem">Generating your reviewer…</p></div>`;
+  output.classList.add('show');
+  output.scrollIntoView({ behavior:'smooth', block:'start' });
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: `Create a comprehensive study reviewer for a Philippine education student on the subject: "${subject}"${topic ? ', specifically about: "' + topic + '"' : ''}. Generate exactly ${count} important Q&A pairs that are board-exam or final-exam quality. Format ONLY as a JSON array like: [{"q":"question text","a":"detailed answer text"},…]. Return only valid JSON, no markdown, no explanation.`
+        }]
+      })
+    });
+    const data = await res.json();
+    let text = data.content.map(i => i.type === 'text' ? i.text : '').join('');
+    text = text.replace(/```json|```/g,'').trim();
+    const items = JSON.parse(text);
+
+    let html = `<p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem">👇 Click each question to reveal the answer. All answers shown when printing.</p>`;
+    items.forEach((item, i) => {
+      html += `
+        <div class="review-item">
+          <div class="review-item-q" onclick="toggleReview(this)">
+            <span><strong>${i+1}.</strong> ${item.q}</span>
+            <span class="review-toggle">▼</span>
+          </div>
+          <div class="review-item-a">${item.a}</div>
+        </div>
+      `;
+    });
+    document.getElementById('rv-output-body').innerHTML = html;
+    showToast(`✅ ${count} questions ready!`);
+  } catch(e) {
+    document.getElementById('rv-output-body').innerHTML = `<p style="color:var(--accent2)">Couldn't generate reviewer. Please check your connection and try again.</p>`;
+  }
+}
+
+function toggleReview(el) {
+  const ans = el.nextElementSibling;
+  const arrow = el.querySelector('.review-toggle');
+  ans.classList.toggle('open');
+  arrow.textContent = ans.classList.contains('open') ? '▲' : '▼';
+}
+
+function printReviewer() {
+  // Open all answers before printing
+  document.querySelectorAll('.review-item-a').forEach(a => a.classList.add('open'));
+  window.print();
+}
+
+function saveReviewerPDF() {
+  showToast('💡 Choose "Save as PDF" in the print dialog!');
+  document.querySelectorAll('.review-item-a').forEach(a => a.classList.add('open'));
+  setTimeout(() => window.print(), 600);
+}
+
+// ── AI SEARCH ──
+async function doSearch() {
+  const q = document.getElementById('search-input').value.trim();
+  if (!q) return;
+  const results = document.getElementById('search-results');
+  results.innerHTML = `<div class="ai-response-box"><h4>🤖 AI Answer</h4><div class="loading-dots"><span></span><span></span><span></span></div></div>`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: `You are a helpful assistant for education students (future teachers) in the Philippines. Answer this question clearly and practically: "${q}". Give a clear, useful answer for an education/teaching student. Keep it concise but thorough. Format nicely with plain text paragraphs and bullet points if helpful.`
+        }]
+      })
+    });
+    const data = await res.json();
+    const answer = data.content[0].text;
+
+    const links = [
+      { title: "DepEd Philippines Resources", url: "https://www.deped.gov.ph", desc: "Official curriculum guides, K-12 resources, and teaching materials from the Department of Education." },
+      { title: "Teachers Pay Teachers", url: "https://www.teacherspayteachers.com", desc: "Thousands of free and premium lesson plans, worksheets, and classroom activities." },
+      { title: "Edutopia", url: "https://www.edutopia.org", desc: "Evidence-based teaching strategies, project-based learning, and classroom management tips." },
+      { title: "Khan Academy", url: "https://www.khanacademy.org", desc: "Free lessons and practice for all grade levels and subjects." },
+      { title: "Teaching Channel", url: "https://www.teachingchannel.com", desc: "Video library of real classroom instruction and teacher development resources." },
+    ];
+
+    results.innerHTML = `
+      <div class="ai-response-box">
+        <h4>✦ AI Answer for: "${q}"</h4>
+        <p>${answer.replace(/\n/g, '<br/>')}</p>
+      </div>
+      <h3 style="font-family:'DM Serif Display',serif;margin:1.2rem 0 0.8rem;color:var(--primary)">📚 Recommended Resources</h3>
+      ${links.map(l => `
+        <div class="result-card">
+          <h4>${l.title}</h4>
+          <p>${l.desc}</p>
+          <a class="result-link" href="${l.url}" target="_blank">Visit ${l.url.replace('https://','').replace('www.','')} →</a>
+        </div>
+      `).join('')}
+    `;
+  } catch(e) {
+    results.innerHTML = `<div class="ai-response-box"><h4>Resources for: "${q}"</h4><p>Here are some great sites to look this up:</p></div>
+    <div class="result-card"><h4>Edutopia</h4><p>Teaching strategies and classroom ideas.</p><a class="result-link" href="https://www.edutopia.org" target="_blank">edutopia.org →</a></div>
+    <div class="result-card"><h4>DepEd</h4><p>Philippine K-12 curriculum and teacher materials.</p><a class="result-link" href="https://www.deped.gov.ph" target="_blank">deped.gov.ph →</a></div>`;
+  }
+}
+
+function quickSearch(q) {
+  document.getElementById('search-input').value = q;
+  doSearch();
+}
+
+// ── FLASHCARDS ──
+let cards = JSON.parse(localStorage.getItem('jhenny_cards') || '[]');
+
+function renderCards() {
+  const deck = document.getElementById('fc-deck');
+  deck.innerHTML = '';
+  if (!cards.length) {
+    deck.innerHTML = '<p style="color:var(--muted);font-size:0.9rem">No flashcards yet — add one above!</p>';
+    return;
+  }
+  cards.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'fc-card';
+    el.innerHTML = `<div class="fc-inner">
+      <div class="fc-front">
+        <span class="fc-label">Term</span>
+        <p>${c.term}</p>
+      </div>
+      <div class="fc-back">
+        <span class="fc-label" style="color:rgba(255,255,255,0.5)">Answer</span>
+        <p>${c.def}</p>
+      </div>
+    </div>`;
+    el.onclick = () => el.classList.toggle('flipped');
+    deck.appendChild(el);
+  });
+}
+
+function addFlashcard() {
+  const term = document.getElementById('fc-term').value.trim();
+  const def = document.getElementById('fc-def').value.trim();
+  if (!term || !def) { showToast('⚠️ Please fill both fields!'); return; }
+  cards.push({ term, def });
+  localStorage.setItem('jhenny_cards', JSON.stringify(cards));
+  document.getElementById('fc-term').value = '';
+  document.getElementById('fc-def').value = '';
+  renderCards();
+  showToast('🃏 Flashcard added!');
+}
+
+if (!cards.length) {
+  cards = [
+    { term: "Bloom's Taxonomy", def: "A hierarchical model of learning objectives: Remember, Understand, Apply, Analyze, Evaluate, Create." },
+    { term: "Scaffolding", def: "Support given to students during learning that is gradually removed as competence increases." },
+    { term: "Differentiated Instruction", def: "Teaching approach that adjusts content, process, and product based on students' needs." },
+    { term: "Formative Assessment", def: "Ongoing assessment during learning to monitor student progress and adjust teaching." },
+    { term: "Zone of Proximal Development", def: "Vygotsky's concept of what a learner can do with guidance but not yet independently." },
+    { term: "Constructivism", def: "Learning theory where learners actively construct knowledge through experience (Piaget, Vygotsky)." },
+  ];
+  localStorage.setItem('jhenny_cards', JSON.stringify(cards));
+}
+
+renderCards();
+</script>
+</body>
+</html>
